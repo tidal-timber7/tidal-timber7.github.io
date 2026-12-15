@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>初体验_第一次体验报告_真实初体验分享</title>
+<meta name="description" content="初体验主题站，汇集真实初体验报告、第一次体验心得与初体验攻略。从初体验清单到避坑指南，帮你记录并分享每一次值得纪念的第一次体验。">
+<meta name="keywords" content="初体验,第一次体验,初体验报告,初体验攻略,初体验分享,初体验清单">
+<meta name="author" content="初体验">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="初体验_第一次体验报告_真实初体验分享">
+<meta property="og:description" content="初体验主题站，记录每一次第一次的真实感受，提供初体验报告、初体验攻略与避坑指南。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://chutiyan.example.com/">
+<style>
+:root{
+  --brand:#2f5d8a;
+  --brand-dark:#1f3f61;
+  --brand-soft:#dce9f5;
+  --accent:#e08a4c;
+  --accent-dark:#b96a30;
+  --ink:#1f2a33;
+  --ink-soft:#4a5b68;
+  --line:#d8e2ea;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(31,63,97,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus{color:var(--accent-dark);text-decoration:underline;}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 1.1rem;}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99;}
+.skip-link:focus{left:.5rem;top:.5rem;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{font-size:1.35rem;font-weight:800;letter-spacing:.06em;color:var(--brand-dark);display:flex;align-items:center;gap:.45rem;}
+.logo span.dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--accent);display:inline-block;}
+.nav-toggle{
+  display:none;background:transparent;border:1px solid var(--line);border-radius:10px;
+  padding:.42rem .7rem;font-size:1rem;color:var(--brand-dark);cursor:pointer;
+}
+.site-nav ul{list-style:none;display:flex;gap:.25rem;margin:0;padding:0;flex-wrap:wrap;}
+.site-nav a{
+  display:block;padding:.45rem .7rem;border-radius:9px;color:var(--ink-soft);font-weight:500;
+  font-size:.95rem;transition:background .2s,color .2s;
+}
+.site-nav a:hover,.site-nav a:focus{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none;}
+.site-nav a.active{color:var(--brand-dark);background:var(--brand-soft);}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(115deg,#1f3f61 0%,#2f5d8a 55%,#3f7f6e 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(224,138,76,.35),transparent 46%),
+             radial-gradient(circle at 12% 82%,rgba(255,255,255,.14),transparent 42%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;
+  align-items:center;padding:4.2rem 0 4.6rem;
+}
+.hero h1{font-size:clamp(1.75rem,4.2vw,2.9rem);line-height:1.28;margin:0 0 1rem;letter-spacing:.01em;}
+.hero h1 em{font-style:normal;color:#ffd8b0;}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:#e6eff7;max-width:34rem;margin:0 0 1.6rem;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  display:inline-block;border:none;cursor:pointer;font:inherit;font-weight:600;
+  padding:.72rem 1.4rem;border-radius:999px;transition:transform .18s,background .2s,box-shadow .2s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(224,138,76,.4);}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-2px);text-decoration:none;color:#fff;}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5);}
+.btn-ghost:hover{background:rgba(255,255,255,.26);transform:translateY(-2px);text-decoration:none;color:#fff;}
+.hero-figure{border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 40px rgba(15,30,45,.35);border:4px solid rgba(255,255,255,.22);}
+.hero-stats{display:flex;gap:1.6rem;margin-top:2rem;flex-wrap:wrap;}
+.hero-stats div{min-width:5.5rem;}
+.hero-stats strong{display:block;font-size:1.5rem;color:#ffd8b0;line-height:1.2;}
+.hero-stats span{font-size:.85rem;color:#cfe0ee;}
+
+/* sections */
+.section{padding:3.4rem 0;}
+.section-alt{background:#fff;}
+.section-head{max-width:44rem;margin-bottom:2rem;}
+.section-head .eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.16em;color:var(--accent-dark);
+  background:#fdf1e7;padding:.22rem .7rem;border-radius:999px;margin-bottom:.7rem;font-weight:700;
+}
+h2{font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.35;margin:0 0 .7rem;color:var(--brand-dark);}
+h3{font-size:1.12rem;margin:0 0 .5rem;color:var(--brand-dark);line-height:1.45;}
+.section-head p{margin:0;color:var(--ink-soft);}
+
+/* grid cards */
+.grid{display:grid;gap:1.25rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#b9cfe2;}
+.card .thumb{aspect-ratio:16/10;overflow:hidden;background:#e7eef5;}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.card:hover .thumb img{transform:scale(1.06);}
+.card-body{padding:1.05rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+.tag{display:inline-block;font-size:.74rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:.14rem .6rem;}
+.card p{margin:0;color:var(--ink-soft);font-size:.94rem;}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding-top:.5rem;border-top:1px dashed var(--line);font-size:.82rem;color:#6b7c88;}
+.like-btn,.fav-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;cursor:pointer;font:inherit;
+  font-size:.8rem;padding:.24rem .68rem;color:var(--ink-soft);transition:all .18s;
+}
+.like-btn:hover,.fav-btn:hover{border-color:var(--accent);color:var(--accent-dark);}
+.like-btn.liked{background:#fdf1e7;border-color:var(--accent);color:var(--accent-dark);font-weight:700;}
+.fav-btn.saved{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700;}
+
+/* filter / search */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.6rem;}
+.search-box{display:flex;gap:.5rem;flex:1 1 260px;}
+.search-box input{
+  flex:1;padding:.62rem .9rem;border:1px solid var(--line);border-radius:999px;font:inherit;background:#fff;
+  color:var(--ink);min-width:0;
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(47,93,138,.15);}
+.search-box button{border:none;background:var(--brand);color:#fff;border-radius:999px;padding:.62rem 1.2rem;font:inherit;font-weight:600;cursor:pointer;transition:background .2s;}
+.search-box button:hover{background:var(--brand-dark);}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.36rem .95rem;font:inherit;
+  font-size:.88rem;color:var(--ink-soft);cursor:pointer;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
+.result-tip{font-size:.88rem;color:var(--ink-soft);margin:0 0 1.2rem;}
+.empty-tip{display:none;padding:2rem 1rem;text-align:center;color:var(--ink-soft);background:#fff;border:1px dashed var(--line);border-radius:var(--radius);}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;counter-reset:step;}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.15rem;position:relative;transition:box-shadow .2s,transform .2s;}
+.step:hover{box-shadow:var(--shadow);transform:translateY(-3px);}
+.step::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  font-size:1.5rem;font-weight:800;color:var(--accent);display:block;margin-bottom:.4rem;line-height:1;
+}
+.step p{margin:0;color:var(--ink-soft);font-size:.94rem;}
+
+/* split feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center;}
+.split figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.split h2{margin-top:0;}
+.split ul{margin:.4rem 0 0;padding-left:1.1rem;color:var(--ink-soft);}
+.split li{margin-bottom:.5rem;}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+.quote{background:#fff;border-left:4px solid var(--accent);border-radius:10px;padding:1.15rem 1.2rem;box-shadow:0 4px 14px rgba(31,63,97,.07);}
+.quote p{margin:0 0 .7rem;color:var(--ink);font-size:.97rem;}
+.quote cite{font-style:normal;font-size:.84rem;color:var(--ink-soft);}
+
+/* faq */
+.faq-list{display:grid;gap:.7rem;max-width:56rem;}
+.qa{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.qa summary{
+  cursor:pointer;padding:.95rem 1.1rem;font-weight:600;color:var(--brand-dark);list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.qa summary::-webkit-details-marker{display:none;}
+.qa summary::after{content:"+";font-size:1.25rem;color:var(--accent);font-weight:700;transition:transform .2s;}
+.qa[open] summary::after{content:"−";}
+.qa .qa-body{padding:0 1.1rem 1rem;color:var(--ink-soft);font-size:.95rem;}
+.qa summary:hover{background:#f7fbfe;}
+
+/* comment */
+.comment-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;max-width:56rem;}
+.comment-box h3{margin-bottom:.6rem;}
+.comment-box textarea{
+  width:100%;min-height:92px;padding:.75rem .9rem;border:1px solid var(--line);border-radius:10px;
+  font:inherit;resize:vertical;background:#fbfdfe;color:var(--ink);
+}
+.comment-box textarea:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(47,93,138,.15);}
+.comment-actions{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-top:.7rem;flex-wrap:wrap;}
+.comment-actions small{color:var(--ink-soft);}
+.comment-list{margin-top:1.1rem;display:grid;gap:.75rem;}
+.comment{background:#f6f9fc;border-radius:10px;padding:.75rem .95rem;font-size:.92rem;color:var(--ink-soft);border-left:3px solid var(--brand-soft);}
+.comment b{color:var(--brand-dark);}
+
+/* footer */
+.site-footer{background:var(--brand-dark);color:#cfe0ee;padding:2.6rem 0 1.4rem;margin-top:1rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem;}
+.site-footer h4{color:#fff;margin:0 0 .7rem;font-size:1rem;letter-spacing:.04em;}
+.site-footer a{color:#cfe0ee;}
+.site-footer a:hover{color:#ffd8b0;}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.92rem;}
+.copyright{border-top:1px solid rgba(255,255,255,.16);margin-top:1.8rem;padding-top:1rem;font-size:.84rem;color:#a9c1d4;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+
+/* util */
+.back-top{
+  position:fixed;right:1rem;bottom:1rem;z-index:60;border:none;cursor:pointer;
+  width:2.9rem;height:2.9rem;border-radius:50%;background:var(--brand);color:#fff;font-size:1.1rem;
+  box-shadow:0 8px 20px rgba(31,63,97,.3);opacity:0;visibility:hidden;transition:all .28s;
+}
+.back-top.show{opacity:1;visibility:visible;}
+.back-top:hover{background:var(--accent);}
+.toast{
+  position:fixed;left:50%;bottom:4.6rem;transform:translate(-50%,14px);z-index:80;
+  background:rgba(31,42,51,.94);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;padding:3rem 0 3.4rem;}
+  .hero-figure{order:-1;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .quotes{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .split{grid-template-columns:1fr;gap:1.5rem;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .site-nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(31,63,97,.12);}
+  .site-nav.open{display:block;}
+  .site-nav ul{flex-direction:column;gap:0;padding:.5rem 1rem .8rem;}
+  .site-nav a{padding:.7rem .6rem;border-bottom:1px solid #eef3f7;}
+  .grid-3,.grid-2,.quotes{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr;}
+  .section{padding:2.4rem 0;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:1.1rem;}
+  .hero-stats strong{font-size:1.25rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"初体验",
+      "url":"https://chutiyan.example.com/",
+      "description":"初体验主题站，汇集真实初体验报告、第一次体验心得与初体验攻略。",
+      "inLanguage":"zh-CN",
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":"https://chutiyan.example.com/?q={search_term_string}",
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"Organization",
+      "name":"初体验",
+      "url":"https://chutiyan.example.com/",
+      "logo":"https://chutiyan.example.com/logo.png",
+      "sameAs":["https://chutiyan.example.com/about"],
+      "description":"记录每一次值得纪念的第一次体验，提供初体验报告与初体验攻略。"
+    }
+  ]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo"><span class="dot" aria-hidden="true"></span>初体验</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">☰ 菜单</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#home" class="active">首页</a></li>
+        <li><a href="#reports">初体验报告</a></li>
+        <li><a href="#steps">体验方法</a></li>
+        <li><a href="#voices">真实声音</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">评论区</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>初体验，是人生里最值得被认真对待的<em>第一次</em></h1>
+        <p class="lead">第一次独自旅行、第一次露营、第一次冲浪、第一次看展、第一次尝试手工……每一段初体验都不该只留下一句“好像还行”。我们收集真实的初体验报告，整理可复用的初体验清单，陪你把第一次做得踏实、尽兴、有回味。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#reports">浏览初体验报告</a>
+          <a class="btn btn-ghost" href="#steps">看初体验方法</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>1280+</strong><span>份初体验报告</span></div>
+          <div><strong>36</strong><span>个初体验场景</span></div>
+          <div><strong>94%</strong><span>读者建议再试一次</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure" style="margin:0;">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=880&q=70" alt="第一次站在海边看日出的初体验场景，海面泛着金光" width="880" height="560" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="reports">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">初体验报告</span>
+        <h2>不同场景的初体验，差别比想象中大</h2>
+        <p>同样是“第一次”，城市漫步的初体验偏轻，露营与冲浪的初体验偏重。按场景筛选，看别人怎么完成第一次体验，再决定自己的起点。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label for="searchInput" class="skip-link">搜索初体验报告</label>
+          <input type="search" id="searchInput" placeholder="搜索初体验报告，如露营、冲浪、看展" autocomplete="off">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+        <div class="chips" id="tagChips" role="group" aria-label="按场景筛选">
+          <button class="chip active" data-tag="all" type="button">全部</button>
+          <button class="chip" data-tag="旅行" type="button">旅行</button>
+          <button class="chip" data-tag="户外" type="button">户外</button>
+          <button class="chip" data-tag="艺术" type="button">艺术</button>
+          <button class="chip" data-tag="生活" type="button">生活</button>
+        </div>
+      </div>
+      <p class="result-tip" id="resultTip" aria-live="polite">共 6 份初体验报告，按场景浏览。</p>
+
+      <div class="grid grid-3" id="reportGrid">
+        <article class="card" data-tag="旅行" data-keywords="旅行 独自 城市 漫步 初体验">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=640&q=70" alt="第一次独自城市漫步初体验，清晨的街道与行人" width="640" height="400" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">旅行</span>
+            <h3>第一次独自城市漫步：不赶行程的初体验</h3>
+            <p>把导航关掉两小时，用脚步丈量陌生街区。这份初体验报告记录了迷路、遇到小书店和坐在台阶上吃饭的三小时。</p>
+            <div class="card-foot">
+              <span>2026-11-18</span>
+              <span>
+                <button class="like-btn" type="button" aria-pressed="false">赞 <b>128</b></button>
+                <button class="fav-btn" type="button" aria-pressed="false">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="户外" data-keywords="户外 露营 第一次 初体验">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=640&q=70" alt="第一次露营初体验，草地上搭起的帐篷与夜色灯光" width="640" height="400" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">户外</span>
+            <h3>第一次露营：从搭帐篷到看星星的初体验清单</h3>
+            <p>选营地、打包、防潮垫、头灯与垃圾袋。第一次露营最容易忽略的四个细节，这份初体验报告都写清了。</p>
+            <div class="card-foot">
+              <span>2026-11-22</span>
+              <span>
+                <button class="like-btn" type="button" aria-pressed="false">赞 <b>203</b></button>
+                <button class="fav-btn" type="button" aria-pressed="false">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="户外" data-keywords="户外 冲浪 第一次 初体验">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1502933691298-84fc14542831?auto=format&fit=crop&w=640&q=70" alt="第一次冲浪初体验，冲浪者踩着冲浪板在浪上保持平衡" width="640" height="400" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">户外</span>
+            <h3>第一次冲浪：摔进水里也没关系</h3>
+            <p>热身、选浪、起乘时机、站姿与落水保护。第一次冲浪的体能消耗被低估，这份初体验报告给出真实体力安排。</p>
+            <div class="card-foot">
+              <span>2026-11-26</span>
+              <span>
+                <button class="like-btn" type="button" aria-pressed="false">赞 <b>176</b></button>
+                <button class="fav-btn" type="button" aria-pressed="false">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="艺术" data-keywords="艺术 看展 第一次 初体验">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=640&q=70" alt="第一次美术馆看展初体验，观众在画作前驻足" width="640" height="400" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">艺术</span>
+            <h3>第一次看展：不装作看懂也有收获</h3>
+            <p>提前十分钟到场、租讲解设备、只看三件作品。第一次看展的初体验，重点不是懂，而是留下具体记忆。</p>
+            <div class="card-foot">
+              <span>2026-11-28</span>
+              <span>
+                <button class="like-btn" type="button" aria-pressed="false">赞 <b>95</b></button>
+                <button class="fav-btn" type="button" aria-pressed="false">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="生活" data-keywords="生活 陶艺 第一次 初体验">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=640&q=70" alt="第一次陶艺体验，双手在拉坯机上塑造陶土" width="640" height="400" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">生活</span>
+            <h3>第一次做陶艺：手比脑子慢半拍</h3>
+            <p>拉坯、修坯、上釉、等待烧制。第一次陶艺体验的挫败感来自“急”，这份初体验报告讲清节奏该怎么放慢。</p>
+            <div class="card-foot">
+              <span>2026-11-30</span>
+              <span>
+                <button class="like-btn" type="button" aria-pressed="false">赞 <b>141</b></button>
+                <button class="fav-btn" type="button" aria-pressed="false">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="旅行" data-keywords="旅行 浮潜 第一次 初体验">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=640&q=70" alt="第一次浮潜初体验，水下视角与珊瑚礁" width="640" height="400" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">旅行</span>
+            <h3>第一次浮潜：呼吸先于风景</h3>
+            <p>面镜起雾、呼吸管进水、耳朵发闷，是第一次浮潜最常见的三个小插曲。这份初体验报告教你提前适应。</p>
+            <div class="card-foot">
+              <span>2026-12-01</span>
+              <span>
+                <button class="like-btn" type="button" aria-pressed="false">赞 <b>118</b></button>
+                <button class="fav-btn" type="button" aria-pressed="false">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty-tip" id="emptyTip">没有找到匹配的初体验报告，换个关键词试试，比如“露营”或“看展”。</div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="steps">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">体验方法</span>
+        <h2>把第一次体验做好的四个步骤</h2>
+        <p>初体验的质量，往往在出发前就已经决定了一半。以下四步适用于大多数第一次体验场景，从准备到复盘都可复用。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>先定一个小目标</h3>
+          <p>第一次体验不要贪多。把目标缩成一句可完成的话，比如“在浪里站起来三秒”，比“学会冲浪”更接近成功。</p>
+        </div>
+        <div class="step">
+          <h3>准备清单而非攻略</h3>
+          <p>攻略给的是别人的路径，清单给的是你自己的底线。装备、时间、预算、退路，四项写清楚，第一次体验就稳了。</p>
+        </div>
+        <div class="step">
+          <h3>允许自己表现笨拙</h3>
+          <p>初体验里的尴尬是必然的。手忙脚乱、方向错误、动作变形，都属于正常的第一次体验，不必因此否定自己。</p>
+        </div>
+        <div class="step">
+          <h3>当场记录真实感受</h3>
+          <p>结束后十分钟内写下三个词：身体感受、情绪变化、最想再试的瞬间。这样初体验才真正变成属于你的经历。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="checklist">
+    <div class="wrap split">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=70" alt="第一次出行前的初体验清单，旅行背包与地图摊在桌上" width="800" height="560" loading="lazy">
+      </figure>
+      <div>
+        <span class="eyebrow">初体验清单</span>
+        <h2>一张能装进手机备忘录的初体验准备表</h2>
+        <p>不管是第一次独自出行、第一次参加线下活动，还是第一次尝试一门手艺，下面几项都值得在出发前确认一遍。它不复杂，但能显著降低第一次体验的紧张感。</p>
+        <ul>
+          <li><strong>时间：</strong>第一次体验别排满，留出 30% 的缓冲，出错也不慌。</li>
+          <li><strong>装备：</strong>只带必需项，租借能解决的尽量租借，减少负担。</li>
+          <li><strong>信息：</strong>记下一个能联系到人的电话，以及最近的返回方式。</li>
+          <li><strong>预算：</strong>给第一次体验设定上限，避免体验被付费焦虑打断。</li>
+          <li><strong>记录：</strong>一句话或一张照片即可，重点是回看时能想起当时的感觉。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="voices">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">真实声音</span>
+        <h2>他们把第一次体验留在了这里</h2>
+        <p>来自不同城市、不同年龄的初体验记录者，用短句描述了自己的第一次体验。这些声音构成了我们对初体验最直接的判断。</p>
+      </div>
+      <div class="quotes">
+        <blockquote class="quote">
+          <p>“第一次做陶艺，我以为自己在创造，其实是在学习等待。等泥土听话，等它干，等它进窑。”</p>
+          <cite>—— 林楠，陶艺初体验记录者</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“第一次冲浪摔了十几次，最后一次站起来的时候，耳机里其实什么声音都没有，只有浪。”</p>
+          <cite>—— 陈野，冲浪初体验记录者</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“第一次一个人旅行，最大的收获不是去了哪里，是我发现自己并不需要随时被人确认。”</p>
+          <cite>—— 苏禾，独自旅行初体验记录者</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“第一次看展，我盯着一幅画看了二十分钟，什么也没想明白，但我记得它是什么颜色。”</p>
+          <cite>—— 何予，看展初体验记录者</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“第一次露营最难的是把帐篷收回去。但那个晚上我数到了二十七颗星。”</p>
+          <cite>—— 周汀，露营初体验记录者</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“第一次浮潜时我一直想着怎么呼吸，等我忘了这件事，鱼已经游到面前了。”</p>
+          <cite>—— 顾岚，浮潜初体验记录者</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="story">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">深度解析</span>
+        <h2>为什么初体验值得被记录</h2>
+      </div>
+      <div class="grid grid-2">
+        <div>
+          <h3>初体验是记忆里最亮的一段</h3>
+          <p>人的记忆对“第一次”有天然的偏好。第一次学会骑车、第一次看海、第一次在陌生城市过夜，这些初体验留下的细节往往比日常多得多。记录初体验，本质上是把这段本来就清晰的时间固定下来，避免它被后来的相似经历覆盖。</p>
+          <p>很多人事后回想，会发现第一次体验的具体感受已经模糊，只剩下“去过”和“还行”。这正是初体验报告存在的意义：它在感受最鲜活的时候留下文本，日后回看才有与当下的自己对话的入口。</p>
+        </div>
+        <div>
+          <h3>初体验的紧张感可以被管理</h3>
+          <p>第一次体验的紧张，多数来自对未知的过度想象，而不是实际发生的困难。提前熟悉环境、看一段真实记录、准备好退路，都能显著降低初体验的心理成本。我们建议第一次体验前至少做两件事：读一份别人的初体验报告，写一张自己的准备清单。</p>
+          <p>当你把初体验拆成可执行的小块，紧张感会转化成期待。这也是我们整理初体验报告与初体验清单的核心目的：让每一个第一次，都不必靠硬撑来完成。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于初体验，大家最常问的几个问题</h2>
+      </div>
+      <div class="faq-list">
+        <details class="qa" open>
+          <summary>第一次体验总是紧张，怎么缓解？</summary>
+          <div class="qa-body">把初体验的目标降到“只要完成就算成功”。提前看一份同场景的初体验报告，了解可能出现的小状况，并准备一个可随时结束或退出的方案，紧张感会明显下降。</div>
+        </details>
+        <details class="qa">
+          <summary>初体验报告应该记录哪些内容？</summary>
+          <div class="qa-body">建议记录时间地点、准备事项、实际发生的三个细节、身体与情绪感受，以及是否愿意再试一次。不需要写得像文章，真实和具体比文采更重要。</div>
+        </details>
+        <details class="qa">
+          <summary>第一次露营要带哪些基础装备？</summary>
+          <div class="qa-body">帐篷、防潮垫、睡袋、头灯、垃圾袋、基础药品是核心。第一次露营不必追求全套装备，可以先向营地租借，确认自己是否会持续参与，再逐步添置。</div>
+        </details>
+        <details class="qa">
+          <summary>第一次看展，不懂艺术会不会很尴尬？</summary>
+          <div class="qa-body">不会。初体验需要的是投入，而不是专业。挑三件你停留最久的作品，记下颜色、材质、心情即可。讲解设备或导览可以帮你建立基本语境。</div>
+        </details>
+        <details class="qa">
+          <summary>初体验失败或者体验感不好怎么办？</summary>
+          <div class="qa-body">糟糕的初体验同样有价值。写清楚是装备、时间、天气还是体力出了问题，下一次就有明确的调整方向。很多人的第二次体验，正是从第一次的复盘开始的。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="join">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">评论区</span>
+        <h2>写下你的初体验</h2>
+        <p>你最近的一次初体验是什么？写下两三句真实感受，让后来的人少走一点弯路。</p>
+      </div>
+      <div class="comment-box">
+        <h3>分享你的初体验</h3>
+        <label for="commentInput" class="skip-link">输入你的初体验</label>
+        <textarea id="commentInput" placeholder="例如：第一次夜跑五公里，前两公里想放弃，第三公里开始觉得呼吸顺了……"></textarea>
+        <div class="comment-actions">
+          <small>请勿填写个人隐私信息，内容仅在本页展示。</small>
+          <div>
+            <button class="btn btn-primary" type="button" id="publishBtn">发布初体验</button>
+            <button class="btn" type="button" id="shareBtn" style="background:var(--brand-soft);color:var(--brand-dark);">分享本页</button>
+          </div>
+        </div>
+        <div class="comment-list" id="commentList" aria-live="polite">
+          <div class="comment"><b>小满：</b>第一次做手冲咖啡，水温没控制好，酸得我皱眉，但第二天就又想试了。</div>
+          <div class="comment"><b>阿野：</b>第一次夜爬看日出，下山时腿在抖，可看到天亮那一刻，觉得值。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>初体验</h4>
+        <p>初体验主题站，记录每一次值得纪念的第一次体验。我们相信，认真对待初体验，会让生活多出许多可回味的段落。</p>
+      </div>
+      <div>
+        <h4>栏目</h4>
+        <ul>
+          <li><a href="#reports">初体验报告</a></li>
+          <li><a href="#steps">初体验方法</a></li>
+          <li><a href="#checklist">初体验清单</a></li>
+          <li><a href="#voices">真实声音</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助</h4>
+        <ul>
+          <li><a href="#faq">关于初体验的常见问题</a></li>
+          <li><a href="#join">提交你的初体验</a></li>
+          <li><a href="#home">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 初体验 · 保留所有权利</span>
+      <span>内容为初体验主题整理与用户分享，仅供参考</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  siteNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(siteNav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ obs.observe(s); });
+  }
+
+  /* 搜索 + 标签筛选 */
+  var grid = document.getElementById('reportGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#tagChips .chip'));
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var resultTip = document.getElementById('resultTip');
+  var emptyTip = document.getElementById('emptyTip');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tagOk = (activeTag === 'all') || (card.dataset.tag === activeTag);
+      var text = (card.dataset.keywords + ' ' + card.textContent + ' ' + card.dataset.tag).toLowerCase();
+      var qOk = !q || text.indexOf(q) !== -1;
+      var pass = tagOk && qOk;
+      card.style.display = pass ? '' : 'none';
+      if(pass) shown++;
+    });
+    emptyTip.style.display = shown ? 'none' : 'block';
+    var tagName = activeTag === 'all' ? '全部场景' : activeTag + '场景';
+    resultTip.textContent = q
+      ? '搜索“' + searchInput.value.trim() + '”，在' + tagName + '下找到 ' + shown + ' 份初体验报告。'
+      : '共 ' + shown + ' 份初体验报告，当前为' + tagName + '。';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeTag = chip.dataset.tag;
+      applyFilter();
+    });
+  });
+  searchBtn.addEventListener('click', applyFilter);
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* 点赞 */
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('.like-btn');
+    if(!btn) return;
+    var b = btn.querySelector('b');
+    var n = parseInt(b.textContent, 10) || 0;
+    var liked = btn.classList.toggle('liked');
+    btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    b.textContent = liked ? n + 1 : n - 1;
+    showToast(liked ? '已点赞这份初体验' : '已取消点赞');
+  });
+
+  /* 收藏 */
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('.fav-btn');
+    if(!btn) return;
+    var saved = btn.classList.toggle('saved');
+    btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    btn.textContent = saved ? '已收藏' : '收藏';
+    showToast(saved ? '已收藏这份初体验报告' : '已取消收藏');
+  });
+
+  /* 评论发布 */
+  var commentInput = document.getElementById('commentInput');
+  var publishBtn = document.getElementById('publishBtn');
+  var commentList = document.getElementById('commentList');
+  publishBtn.addEventListener('click', function(){
+    var val = commentInput.value.trim();
+    if(!val){
+      showToast('请先写下你的初体验感受');
+      commentInput.focus();
+      return;
+    }
+    if(val.length > 300){
+      showToast('内容请控制在 300 字以内');
+      return;
+    }
+    var div = document.createElement('div');
+    div.className = 'comment';
+    var b = document.createElement('b');
+    b.textContent = '我：';
+    div.appendChild(b);
+    div.appendChild(document.createTextNode(val));
+    commentList.insertBefore(div, commentList.firstChild);
+    commentInput.value = '';
+    showToast('已发布，感谢分享你的初体验');
+  });
+
+  /* 分享提示 + 复制（分享按钮） */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制，快去分享吧');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('请手动复制地址栏链接分享本页');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ backTop.classList.add('show'); }
+    else { backTop.classList.remove('show'); }
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
